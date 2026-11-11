@@ -90,10 +90,24 @@ function summarise(descriptor: number[] | null, usagePage: number, usage: number
   return mine ? { input: mine.input, output: mine.output, feature: mine.feature } : null
 }
 
+const isMouse = (i: UsbInterface) => i.usagePage === 0x01 && i.usage === 0x02
+/**
+ * A mouse whose name doesn't say so (e.g. "Hator Pulsar"): its first USB interface is the mouse and the keyboard part
+ * (for its macro buttons) sits on a later one. Keyboards put the keyboard on their first interface, any mouse after it.
+ * The browser doesn't give interface numbers, so there only the name is checked.
+ */
+function looksLikeMouse(k: Pick<UsbKeyboard, 'interfaces'>) {
+  const numbered = k.interfaces.filter((i) => i.interface != null)
+  if (!numbered.length) return false
+  const first = Math.min(...numbered.map((i) => i.interface!))
+  const primary = numbered.filter((i) => i.interface === first)
+  return primary.some(isMouse) && !primary.some(isKeyboard)
+}
+
 /** Groups HID collections into USB devices and keeps the ones that act as a keyboard. */
 function keyboards(list: Omit<UsbKeyboard, 'known'>[]): UsbKeyboard[] {
   return list
-    .filter((k) => k.interfaces.some(isKeyboard) && !NOT_A_KEYBOARD.test(k.product))
+    .filter((k) => k.interfaces.some(isKeyboard) && !NOT_A_KEYBOARD.test(k.product) && !looksLikeMouse(k))
     .map((k) => ({ ...k, known: isKnownId(k.vendorId, k.productId) }))
 }
 

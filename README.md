@@ -4,6 +4,8 @@
 
 **A fast, modern configurator for Hall-effect keyboards** · *early development*
 
+[![Join the Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.gg/HBEsXUVFY2)
+
 <img src="docs/screenshots/lighting.png" alt="Lighting page with a live wave effect preview" width="820">
 
 Rapid trigger · Live key travel · Lighting · Remapping · Advanced keys · Macros · Profiles · Themes
@@ -79,6 +81,8 @@ That's all it takes to get a board verified or fixed.
 **Keyboard not supported yet?** Plug it in with the cable and press **Keyboard not supported?** on the start screen
 (FCC also points it out by itself). Add the brand and model and open the GitHub issue: it carries the USB id and the
 board's own description of its interfaces, which is usually enough to tell which chip it uses.
+
+No answer on your issue after a few days? Ping it on the [Discord](https://discord.gg/HBEsXUVFY2).
 
 ## Safety
 

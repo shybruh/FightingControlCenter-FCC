@@ -463,9 +463,13 @@ check('spectrum preview: Huntsman V2 slow (1), BlackWidow V3 TKL faster (3)', [h
     col(0x1234, 0x0002, 'Gaming Mouse', 1, 6), col(0x1234, 0x0002, 'Gaming Mouse', 0xff00, 1), // a mouse that also types
     col(0x3151, 0x5007, 'AJAZZ 2.4G 8K', 1, 6), col(0x3151, 0x5007, 'AJAZZ 2.4G 8K', 0xffff, 2), // a wireless receiver
     col(0x1234, 0x0003, 'BT Board', 1, 6, { bus: 'Bluetooth' }), col(0x1234, 0x0003, 'BT Board', 0xff00, 1, { bus: 'Bluetooth' }),
+    // a mouse not named one (a real report: Hator Pulsar): mouse on interface 0, keyboard + vendor page on interface 1
+    col(0x258a, 0x002e, 'Hator Pulsar', 1, 2, { interface: 0 }), col(0x258a, 0x002e, 'Hator Pulsar', 1, 6, { interface: 1 }), col(0x258a, 0x002e, 'Hator Pulsar', 0xff01, 1, { interface: 1 }),
+    // a keyboard with mouse keys: keyboard first, mouse on a later interface — still a keyboard
+    col(0x1234, 0x0004, 'HE Board', 1, 6, { interface: 0 }), col(0x1234, 0x0004, 'HE Board', 1, 2, { interface: 1 }),
   ]
   const boards = S.fromScan(scan)
-  check('support: USB keyboards found (mouse, receiver and Bluetooth left out)', boards.map((k) => `${S.usbId(k)} ${k.known ? 'known' : 'new'}`), ['0c45:8030 known', '0c45:7777 new', '1234:0001 new'])
+  check('support: USB keyboards found (mice, receiver and Bluetooth left out)', boards.map((k) => `${S.usbId(k)} ${k.known ? 'known' : 'new'}`), ['0c45:8030 known', '0c45:7777 new', '1234:0001 new', '1234:0004 new'])
   check('support: only the unknown configurable one gets the start-screen notice', S.unsupportedOf(boards, []).map(S.usbId), ['0c45:7777'])
   check('support: hidden boards stay hidden', S.unsupportedOf(boards, ['0c45:7777']), [])
   const mystery = boards.find((k) => k.productId === 0x7777)

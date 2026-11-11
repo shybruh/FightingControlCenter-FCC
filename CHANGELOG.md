@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- **Mice no longer show up as unsupported keyboards.** A gaming mouse whose name doesn't say "mouse" (its macro buttons
+  make it look like a keyboard too) was offered on the start screen and in Keyboard not supported?. FCC now spots a
+  mouse by its first USB interface.
+
 ## 0.3.14
 
 ### New
