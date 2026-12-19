@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### New
+- **VGN Neon68 Extreme** (`391d:2001`), untested: a RongYuan board under VGN's own USB id. Its key layout and settings
+  come from VGN's own driver, as MonsGeek's doesn't list it. Opens read-only until *Allow changes*.
+
 ### Fixed
 - **Mice no longer show up as unsupported keyboards.** A gaming mouse whose name doesn't say "mouse" (its macro buttons
   make it look like a keyboard too) was offered on the start screen and in Keyboard not supported?. FCC now spots a

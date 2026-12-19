@@ -11,6 +11,7 @@ import { SONIX_CUSTOM, SONIX_EFFECTS, SONIX_ZERO_ACTUATION, setEffects, setRtLim
 import catalog from './catalog.json'
 import rkCatalog from './rk-catalog.json'
 import ryCatalog from './ry-catalog.json'
+import ryExtra from './ry-extra.json'
 import mcCatalog from './mc-catalog.json'
 import verifiedList from './verified.json'
 import { RAZER_MODELS, RAZER_VENDOR_ID, type RazerInfo } from './razer'
@@ -316,7 +317,28 @@ interface RyCatalog {
   layouts: RkKey[][]
   lights: RyLight[]
 }
-const RY_DATA = ryCatalog as unknown as RyCatalog
+/**
+ * RY boards MonsGeek's driver doesn't know, written by hand from their maker's own driver (ry-extra.json, e.g. VGN's
+ * Neon68 Extreme from VGN HUB). Appended to the generated catalogue with its table indexes moved past the catalogue's,
+ * so rebuilding ry-catalog.json never drops them.
+ */
+function withExtra(base: RyCatalog, extra: RyCatalog): RyCatalog {
+  return {
+    devices: [
+      ...base.devices,
+      ...extra.devices.map((d) => ({
+        ...d,
+        matrix: d.matrix + base.matrices.length,
+        keys: d.keys + base.layouts.length,
+        light: d.light + base.lights.length,
+      })),
+    ],
+    matrices: [...base.matrices, ...extra.matrices],
+    layouts: [...base.layouts, ...extra.layouts],
+    lights: [...base.lights, ...extra.lights],
+  }
+}
+const RY_DATA = withExtra(ryCatalog as unknown as RyCatalog, ryExtra as unknown as RyCatalog)
 const RY_LAYOUTS = new Map<string, RkKey[]>()
 
 const ryMatrix = (sparse: [number, number, number, number, number][], positions: number) => {

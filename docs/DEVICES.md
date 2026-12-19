@@ -201,6 +201,9 @@ The keyboard reports its model id, so FCC knows the exact model even when severa
 from the web driver by `tools/catalog/build-ry.js` (`app/src/devices/ry-catalog.json`); key positions come from each
 layout's key order with standard key widths.
 
+Boards MonsGeek's driver doesn't know are added by hand in `app/src/devices/ry-extra.json`, from their maker's own
+driver: the VGN Neon68 Extreme comes from VGN HUB (hub.vgnlab.com), key positions included.
+
 | Model | USB id | Model id |
 |---|---|---|
 | 5075B V2 HE (akko) | `3151:502f` | 2807 |
@@ -391,6 +394,8 @@ layout's key order with standard key widths.
 | NB68 (VKMS) | `374a:a228` | 2560 |
 | NB68 Max (VKMS) | `374a:a236` | 2757 |
 | NB68 Max (VKMS) | `374a:a236` | 3111 |
+| Neon68 Extreme (VGN) | `391d:2001` | 3421 |
+| Neon68 Extreme (VGN) | `391d:2001` | 3566 |
 | Neon75 (VGNNEON) | `3151:502f` | 2781 |
 | Neon75 (VGNNEON) | `3151:502f` | 2859 |
 | Neon75 (VGNNEON) | `3151:502d` | 2904 |

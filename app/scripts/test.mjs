@@ -390,6 +390,20 @@ check('spectrum preview: Huntsman V2 slow (1), BlackWidow V3 TKL faster (3)', [h
   check('closing stops the frames', mock.sent.length, after)
 }
 
+// ---- RY boards added by hand (ry-extra.json): VGN Neon68 Extreme, from VGN HUB's data ----
+{
+  const R = await vite.ssrLoadModule('/src/devices/registry.ts')
+  const found = R.detect(0x391d, 0x2001, 'VGN Neon68 Extreme', 3566)
+  check('Neon68 Extreme: found by USB id and model id', [found.device?.id, found.certain, R.isRyId(0x391d, 0x2001), R.RY_VENDOR_IDS.includes(0x391d)], ['ry-3566', true, true, true])
+  const neon = found.device
+  const keys = R.layoutFor(neon)
+  check('Neon68 Extreme: 67 keys, 16 units wide, 5 rows', [keys.length, Math.max(...keys.map((k) => k.x + k.w)), Math.max(...keys.map((k) => k.y + k.h))], [67, 16, 5])
+  const at = (pos) => Array.from(neon.ry.matrix.slice(pos * 4, pos * 4 + 4))
+  check('Neon68 Extreme: factory matrix (Esc at 1, Space at 41, Fn at 71)', [at(1), at(41), at(71)], [[0, 0, 41, 0], [0, 0, 44, 0], [10, 1, 0, 0]])
+  check('Neon68 Extreme: rainbow / single colour options swapped against the Neon75', [neon.ry.light.dazzle, neon.ry.light.normal, R.ryDeviceById(2859).ry.light.dazzle], [7, 8, 8])
+  check('extra RY boards leave the generated catalogue as it was', R.ryDeviceById(2299)?.name, DEVICES.find((x) => x.id === 'ry-2299')?.name)
+}
+
 // ---- share codes: lighting and rapid trigger, across keyboards ----
 {
   const Sh = await vite.ssrLoadModule('/src/share.ts')

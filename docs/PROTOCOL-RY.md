@@ -12,7 +12,7 @@ This protocol is unrelated to the Sonix one in [PROTOCOL.md](PROTOCOL.md).
 |---|---|
 | Interface | vendor collection, usage page `0xFFFF`, usage `0x02` (USB interface 2) |
 | Reports | feature report id `0`, 64 bytes, both directions |
-| Vendor ids | `0x3151` (MonsGeek / Akko) and others in the catalogue, e.g. `0x38EE` (FUN60 Ultra TMR) |
+| Vendor ids | `0x3151` (MonsGeek / Akko) and others in the catalogue, e.g. `0x38EE` (FUN60 Ultra TMR), `0x391D` (VGN, its own id: Neon68 Extreme `391d:2001`) |
 
 A command is sent with SET_FEATURE; its answer is read with GET_FEATURE. The official app waits about 10 ms before
 each send and each read, and about 100 ms after writes that the keyboard saves.
@@ -127,6 +127,20 @@ A zero delay is never sent: it would make the firmware read the next event as a 
 
 Read: `[0x8C, slot, 0xFF, page 0-5]`. Write: `[0x0C, slot, 0xFF, page 0-6, length (56, last 42), last, …]`. RGB for
 126 matrix positions, in position order. FCC uses slot 0.
+
+## VGN boards
+
+VGN's own driver, VGN HUB (hub.vgnlab.com), drives its RY boards the same way (it calls them `rongyuan`): the same
+feature reports, `255 - sum` checksum and commands. Notes from its code for the **Neon68 Extreme** (`391d:2001`):
+
+- `0x8F` reports model id **3421** or **3566** (VGN reads it as a u16 at bytes 1-2).
+- Travel steps of 0.001 mm; switch ranges 0.1 mm to 3.3-3.6 mm depending on the switch fitted.
+- Lighting option: rainbow is **7** and single colour **8**, the other way round from the Neon75 and MonsGeek's boards.
+- No battery (wired only).
+
+Its key list (matrix position, factory matrix entry, key geometry) is in `app/src/devices/ry-extra.json`. VGN HUB's
+data for the Neon75 matches the MonsGeek catalogue's matrix byte for byte, which is why its Neon68 data is trusted.
+The Neon68 Extreme+ (`391d:2002`) is a different chip ("flashextreme", usage page `0xFFB0`) and not supported.
 
 ## Not supported (yet)
 
