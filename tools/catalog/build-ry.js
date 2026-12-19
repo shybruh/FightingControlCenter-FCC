@@ -42,15 +42,35 @@ async function fetchBundle(dir) {
   const html = await get(ORIGIN)
   const entry = /src="\.\/(js\/index\.[\w]+\.js)"/.exec(html)?.[1]
   if (!entry) throw new Error('entry script not found in app.monsgeek.com')
-  const index = await get(ORIGIN + entry)
-  fs.writeFileSync(path.join(dir, 'index.js'), index)
   // findRy5088Device: ()=>y(()=>import("./x.js"),["./x.js","./dep.js",…],…)
-  const m = /findRy5088Device:\(\)=>\w+\(\(\)=>import\("\.\/([\w]+\.js)"\),\[([^\]]*)\]/.exec(index)
+  const LOADER = /findRy5088Device:\(\)=>[\w$]+\(\(\)=>import\("\.\/([\w]+\.js)"\),\[([^\]]*)\]/
+  // The device list, layouts and the RY5088 loader used to sit in the entry script; since late 2026 the entry only
+  // imports a chunk that holds them. Follow the entry's imports (breadth first) to the script that has the loader.
+  let index = await get(ORIGIN + entry)
+  let source = entry
+  const seen = new Set([path.basename(entry)])
+  const queue = [index]
+  while (!LOADER.test(index) && queue.length) {
+    for (const [, f] of queue.shift().matchAll(/import\("\.\/([\w.-]+\.js)"\)/g)) {
+      if (seen.has(f) || seen.size > 40) continue
+      seen.add(f)
+      const js = await get(ORIGIN + 'js/' + f)
+      if (LOADER.test(js)) {
+        index = js
+        source = 'js/' + f
+        break
+      }
+      queue.push(js)
+    }
+  }
+  // saved as index.js whichever script it was: the build reads its data from there
+  fs.writeFileSync(path.join(dir, 'index.js'), index)
+  const m = LOADER.exec(index)
   if (!m) throw new Error('RY5088 device loader not found')
   const files = [m[1], ...m[2].split(',').map((s) => s.trim().replace(/^"\.\/|"$/g, ''))]
   for (const f of new Set(files)) fs.writeFileSync(path.join(dir, 'js', f), await get(ORIGIN + 'js/' + f))
   fs.writeFileSync(path.join(dir, 'loader.json'), JSON.stringify({ entry: m[1], files: [...new Set(files)] }))
-  console.log(`downloaded ${entry} + ${new Set(files).size} chunks`)
+  console.log(`downloaded ${source}${source === entry ? '' : ` (via ${entry})`} + ${new Set(files).size} chunks`)
 }
 
 // ---------- KeyboardEvent.code -> HID usage ----------
@@ -163,7 +183,7 @@ async function main() {
   const ksBody = index.slice(ksStart, matchBrace(index, index.indexOf('{', ksStart)) + 1)
   const layoutVar = {}
   let pending = []
-  for (const t of ksBody.matchAll(/case _\.(\w+):|return e\((\w+)\)/g)) {
+  for (const t of ksBody.matchAll(/case _\.(\w+):|return e\(([\w$]+)\)/g)) {
     if (t[1]) pending.push(t[1])
     else {
       for (const n of pending) layoutVar[n] = t[2]
@@ -179,7 +199,8 @@ async function main() {
   }
 
   // --- model classes: finder switch, class fields, inheritance across chunks
-  const classOf = Object.fromEntries([...loader.matchAll(/case"(ry5088_[\w]+)":return new (\w+)\(/g)].map((m) => [m[1], m[2]]))
+  // class names can hold "$" (the minifier's $0, $1 …)
+  const classOf = Object.fromEntries([...loader.matchAll(/case"(ry5088_[\w]+)":return new ([\w$]+)\(/g)].map((m) => [m[1], m[2]]))
   const importsOf = (src) =>
     Object.fromEntries(
       [...src.matchAll(/import\{([^}]*)\}from"\.\/([\w.]+)"/g)].flatMap(([, names, file]) =>

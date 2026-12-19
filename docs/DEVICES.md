@@ -208,6 +208,7 @@ driver: the VGN Neon68 Extreme comes from VGN HUB (hub.vgnlab.com), key position
 |---|---|---|
 | 5075B V2 HE (akko) | `3151:502f` | 2807 |
 | 5075S HE (akko) | `3151:502d` | 3129 |
+| 5087B V2 HE (akko) | `3151:502f` | 2829 |
 | 5087S V2 HE (akko) | `3151:5029` | 3131 |
 | AGK75 U2 (蚂蚁电竞) | `3151:502f` | 2281 |
 | AGK75 U2 (蚂蚁电竞) | `3151:502f` | 3064 |
@@ -218,6 +219,8 @@ driver: the VGN Neon68 Extreme comes from VGN HUB (hub.vgnlab.com), key position
 | AK680MC (AJAZZMOUSE) | `3151:5030` | 2605 |
 | AK680MC (AJAZZMOUSE) | `3151:5029` | 2608 |
 | AK680MC (AJAZZMOUSE) | `3151:5030` | 2609 |
+| ALUX60 (AJAZZMOUSE) | `3151:502d` | 2621 |
+| ALUX60 (AJAZZMOUSE) | `3151:502d` | 2622 |
 | ALUX68 AIR (AJAZZMOUSE) | `3151:5030` | 3025 |
 | ALUX68 PRO (AJAZZMOUSE) | `3151:5030` | 2592 |
 | ALUX68 PRO (AJAZZMOUSE) | `3151:5030` | 2593 |
@@ -271,6 +274,7 @@ driver: the VGN Neon68 Extreme comes from VGN HUB (hub.vgnlab.com), key position
 | FUN60 PRO (MonsGeek) | `3151:5030` | 2785 |
 | FUN60 PRO (MonsGeek) | `39ab:9016` | 4294 |
 | FUN60 PRO ISO (MonsGeek) | `3151:5030` | 3722 |
+| FUN60 PRO ISO (MonsGeek) | `38ee:0040` | 4372 |
 | FUN60 Pro JP (MonsGeek) | `39ab:9016` | 4180 |
 | FUN60 Ultra (MonsGeek) | `3151:5030` | 2307 |
 | FUN60 Ultra (MonsGeek) | `3151:5029` | 2352 |
@@ -309,6 +313,7 @@ driver: the VGN Neon68 Extreme comes from VGN HUB (hub.vgnlab.com), key position
 | GK75 | `3151:5029` | 3075 |
 | GKX68 (GKX68MAGNUM) | `3151:5030` | 2628 |
 | GM870Pro | `3151:5029` | 2981 |
+| GM870Pro | `3151:5030` | 2980 |
 | GMK-82 (GTUNE) | `3151:5029` | 2912 |
 | GP75HE (腹灵) | `3151:5030` | 2669 |
 | GP87HE (DNS) | `3151:5029` | 2957 |
@@ -340,6 +345,7 @@ driver: the VGN Neon68 Extreme comes from VGN HUB (hub.vgnlab.com), key position
 | K-68M (MICROPACK) | `3151:502d` | 2546 |
 | K0039 (akko) | `3151:5030` | 2881 |
 | K239 UK (腹灵) | `3151:5029` | 2708 |
+| K239 US (腹灵) | `3151:5029` | 2749 |
 | K2405 (Hator) | `379a:1803` | 2806 |
 | K268 (腹灵) | `3151:5029` | 2664 |
 | K5 (cherry) | `046a:0141` | 2626 |
@@ -387,6 +393,7 @@ driver: the VGN Neon68 Extreme comes from VGN HUB (hub.vgnlab.com), key position
 | MK870 HE (腹灵) | `3151:5030` | 2703 |
 | MOD007 V5 HE (akko) | `3151:5030` | 2453 |
 | MOD007 V5 HE (akko) | `3151:502f` | 2839 |
+| MOD007 V5 HE (akko) | `3151:5029` | 3113 |
 | MOD007S V3-HE (akko) | `3151:5030` | 2683 |
 | MOD007S V3-HE UK (akko) | `3151:5030` | 2704 |
 | MX8.2 (cherry) | `046a:012d` | 2494 |
@@ -412,6 +419,7 @@ driver: the VGN Neon68 Extreme comes from VGN HUB (hub.vgnlab.com), key position
 | NX108 (腹灵) | `3151:5030` | 3012 |
 | NX68pro (腹灵) | `3151:5030` | 2447 |
 | Nyf HE 61K (NyfterUG) | `3151:5029` | 2960 |
+| Nyf HE 82K (NyfterUG) | `3151:502f` | 2752 |
 | Phantom X68PG | `3151:5029` | 3044 |
 | Phantom X68RB | `3151:5029` | 3043 |
 | R75PROHE (AttackShark) | `3151:502f` | 2756 |
@@ -454,6 +462,7 @@ driver: the VGN Neon68 Extreme comes from VGN HUB (hub.vgnlab.com), key position
 | Verve68T (MonsGeek) | `3151:5030` | 3460 |
 | VK MAG 75 (VKMS) | `374a:a216` | 2246 |
 | VK MAG68 (VKMS) | `374a:a225` | 2320 |
+| VK MAG75 Lite (VKMS) | `374a:a213` | 2234 |
 | VK MAG75 Pro (VKMS) | `374a:a216` | 2227 |
 | VK99 (VKMS) | `3151:5030` | 2410 |
 | VK99 Gaming (VKMS) | `374a:a219` | 2831 |

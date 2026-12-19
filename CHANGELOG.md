@@ -5,6 +5,8 @@
 ### New
 - **VGN Neon68 Extreme** (`391d:2001`), untested: a RongYuan board under VGN's own USB id. Its key layout and settings
   come from VGN's own driver, as MonsGeek's doesn't list it. Opens read-only until *Allow changes*.
+- **9 more RongYuan boards** from MonsGeek's current driver, untested: Akko 5087B V2 HE and MOD007 V5 HE, AJAZZ ALUX60,
+  MonsGeek FUN60 PRO ISO, GM870Pro, FL·ESPORTS K239 US, Nyf HE 82K and VK MAG75 Lite.
 
 ### Fixed
 - **Mice no longer show up as unsupported keyboards.** A gaming mouse whose name doesn't say "mouse" (its macro buttons
