@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.15
 
 ### New
 - **VGN Neon68 Extreme** (`391d:2001`), untested: a RongYuan board under VGN's own USB id. Its key layout and settings
