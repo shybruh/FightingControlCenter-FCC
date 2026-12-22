@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.16
 
 ### Fixed
 - **AJAZZ AK980 MAX: the profile's lighting survives a power cycle.** The keyboard goes back to static red whenever it
