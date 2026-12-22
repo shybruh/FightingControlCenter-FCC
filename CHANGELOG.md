@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- **AJAZZ AK980 MAX: the profile's lighting survives a power cycle.** The keyboard goes back to static red whenever it
+  loses power, and FCC saved that red into the active profile on the next connect. It now keeps the profile's lighting
+  and puts it back on the keyboard. Lighting changed with the Fn keys while FCC is closed is replaced as well.
+  Thanks to angga-syah.
+
 ## 0.3.15
 
 ### New
