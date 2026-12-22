@@ -22,6 +22,13 @@ function check(name, got, want) {
 const head = (p, n) => Array.from(p.slice(0, 8 + n))
 const crcOf = (p) => { let c = 0; for (let i = 2; i < 88; i++) c ^= p[i]; return c }
 
+// ---- board quirks ----
+check(
+  'AK980 MAX keeps the profile lighting on connect: its firmware resets lighting after a power cycle',
+  DEVICES.filter((d) => d.caps.keepLedOnConnect).map((d) => d.id),
+  ['ak980-max-8043'],
+)
+
 // ---- every board in every catalog ----
 {
   const ids = new Set()

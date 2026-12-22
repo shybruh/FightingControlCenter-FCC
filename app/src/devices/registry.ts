@@ -57,6 +57,8 @@ export interface Capabilities {
   liveTravel: boolean
   /** macro play modes FCC can set: 0 once, 1 repeat, 2 until pressed again */
   macroModes: number[]
+  /** the board's own lighting comes back after a power cycle; keep the profile's lighting on connect */
+  keepLedOnConnect?: boolean
 }
 
 const SONIX_CAPS: Capabilities = {
@@ -250,7 +252,9 @@ const SONIX_DEVICES: DeviceDef[] = data.devices.map((d) => ({
   status: statusOf(d.id, d.status),
   limits: { ...d.limits, actuationMin: 10, actuationMax: d.limits.travel },
   protocol: 'sonix' as const,
-  caps: SONIX_CAPS,
+  // AK980 MAX brings back its own Static default after a power cycle; adopting that read-back would
+  // overwrite the active profile's lighting (and lose the packet's `aa 55` trailer) on every connect.
+  caps: d.id === 'ak980-max-8043' ? { ...SONIX_CAPS, keepLedOnConnect: true } : SONIX_CAPS,
 }))
 
 // ---------- Royal Kludge (Sinowealth) ----------

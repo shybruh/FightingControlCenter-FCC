@@ -311,8 +311,11 @@ export const useStore = create<State>((set, get) => {
   const adoptKeyboard = (regions: RegionData) => {
     // The keyboard is the source of truth: the active profile adopts whatever is on it. Except its lighting when FCC
     // turned the lights off for now (tray, schedule): that "off" isn't the profile's, so the profile's lighting stays.
+    // Some boards also bring back their own lighting default after a power cycle (AK980 MAX): that read-back isn't a
+    // user change either, and adopting it would lose the profile's lighting and the `aa 55` trailer.
     let { profiles, activeProfileId } = get()
-    const keptLed = lightsOffApplied() ? profiles.find((p) => p.id === activeProfileId)?.data.led : undefined
+    const active = profiles.find((p) => p.id === activeProfileId)
+    const keptLed = active && (lightsOffApplied() || get().device?.caps.keepLedOnConnect) ? active.data.led : undefined
     if (keptLed) regions.led = Uint8Array.from(keptLed)
     if (!profiles.length) {
       const p: Profile = { id: uid(), name: 'Default', data: snapshot(regions), updatedAt: Date.now() }
@@ -324,6 +327,7 @@ export const useStore = create<State>((set, get) => {
     }
     saveProfiles(profiles, activeProfileId)
     set({ profiles, activeProfileId })
+    return !!keptLed
   }
 
   const loadDevice = async (source: Opened | KeyboardDriver, demo: boolean | string) => {
@@ -459,7 +463,7 @@ export const useStore = create<State>((set, get) => {
       log.warn('connect', `the keyboard came back with factory settings (it was reset): "${before.name}" is kept as "${resetCopy.name}"`)
     }
 
-    adoptKeyboard(regions)
+    const ledKept = adoptKeyboard(regions)
     set({
       regions,
       readAtConnect: device?.caps.readBack === false ? null : Object.fromEntries(Object.entries(regions).map(([k, v]) => [k, v.slice()])) as RegionData,
@@ -467,8 +471,9 @@ export const useStore = create<State>((set, get) => {
       loadProgress: 1,
       boardReset: resetCopy && { profileId: resetCopy.id, name: resetCopy.name },
     })
-    // the board may still show an "off" from before (or should now): put the lighting it ought to show on it
-    if (lightsOffApplied() || get().lightsOff) {
+    // the board may still show an "off" from before (or should now), or its own default after a power cycle:
+    // put the lighting it ought to show on it
+    if (lightsOffApplied() || get().lightsOff || ledKept) {
       markLightsOffApplied(get().lightsOff)
       if (!get().readOnly) track(kb.writeRegion('led', onBoard('led', regions.led)).catch(() => undefined))
     }
